@@ -12,7 +12,7 @@
 
 <br />
 
-[![Install Userscript](https://img.shields.io/badge/⚡_One--Click_Install-v4.0.0-3b82f6?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)
+[![Install Userscript](https://img.shields.io/badge/⚡_One--Click_Install-v4.1.0-3b82f6?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)
 &nbsp;
 [![License](https://img.shields.io/badge/License-Non--Commercial_Open_Source-f59e0b?style=for-the-badge)](#-license--non-commercial-terms)
 &nbsp;
@@ -44,7 +44,7 @@ Most browser-based site blockers are either bloated paid subscriptions or fragil
 
 **FocusKeeper Ultimate brings desktop-blocker caliber engineering into a single, zero-dependency, 100% local userscript:**
 
-| Dimension | Typical Blocker Userscripts | Paid Desktop Blockers | 🛡️ FocusKeeper Ultimate v4.0 |
+| Dimension | Typical Blocker Userscripts | Paid Desktop Blockers | 🛡️ FocusKeeper Ultimate v4.1 |
 | :--- | :--- | :--- | :--- |
 | **Strict CSP / Trusted Types** | Crashes on YouTube / Google (`innerHTML`) | Browser extension required | **100% Pure DOM (`zero innerHTML / zero eval`)** |
 | **Pre-Paint & SPA Speed** | Visible page flash + 500ms polling lag | Native | **0ms Pre-Paint Cloak + `Navigation API` & `pushState` hooks** |
@@ -100,7 +100,7 @@ flowchart LR
   3. **Daily Quota (`quota`)**: Grants a daily minute budget (e.g. `15m/day`), tracked across tabs with a single-tab lease so 5 open tabs never double-count; auto-locks at `00:00`.
   4. **Productivity Redirect (`redirect`)**: Instantly redirects distracting visits to a productive URL (Notion, Anki, docs, or `about:blank`) with self-loop protection.
   5. **Dopamine-Detox Grayscale (`grayscale`)**: Strips color saturation from addictive sites to dull visual triggers without hard-blocking.
-- **Built-In Curated Packs & Live Rule Tester Sandbox**: Import 5 global distraction packs or 6 surgical CSS feed-purifier presets in one click, and test any URL + title live to inspect exact rule priority resolution.
+- **Built-In Global Curated Packs & Live Rule Tester Sandbox**: Import 6 truly global distraction packs (Video, Social, Gaming, Shopping, News, Work-Adjacent Sinks) or 6 surgical CSS feed-purifier presets (YouTube, X, Reddit, Instagram, LinkedIn, Facebook) with live already-added tracking, strict canonical & cross-category deduplication, Whitelist-conflict badges, Action Mode filters, and a live URL/Title Rule Tester Sandbox.
 
 ### 3. 🎯 uBlock-Style Visual Element Picker
 Don't want to block an entire platform? Launch the **Visual Element Picker** from the Dashboard, Command Palette, or Tampermonkey menu:
@@ -126,6 +126,7 @@ Don't want to block an entire platform? Launch the **Visual Element Picker** fro
 - **5-Tab App Shell + `Cmd/Ctrl + K` Command Palette**: Crisp sidebar navigation with **4 themes** (`System Auto`, `Clean Light`, `Deep Dark`, `OLED Black`) and an interactive **Hotkey Recorder**.
 - **Pure SVG Analytics**: 14-day block trend bar chart, 24-hour distraction peak chart, Top 8 Attention Thieves breakdown, and filterable Audit & Intention Journal.
 - **Draggable Smart Floating Status Dock**: Appears contextually during active Quota, Snooze (with one-click **Relock**), One Sec Pass, Pomodoro, or Focus Lock, and persists its dragged screen position.
+- **Live Dashboard Timers, Editable Profiles & Custom Shield Quotes**: Monitor active Snoozes (with one-click **Relock**) and Daily Quota progress bars right from the Dashboard, create or delete custom Focus Profiles, and personalize the rotating quotes on your Focus Shield.
 - **Smart-Merge Backup & Lossless Migration**: Export full JSON backups or shareable rule-only JSON; import using **Smart Merge** or **Full Replace**. Automatically migrates legacy `v1` and `v2` FocusKeeper storage without losing a single rule or stat.
 
 ---
@@ -138,14 +139,14 @@ Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https:/
 ### Option 1: One-Click Install *(Recommended — Automatic Updates)*
 Click the link below and confirm **Install** in your userscript manager:
 
-👉 **[⚡ Install focuskeeper-ultimate.user.js (v4.0.0)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)**
+👉 **[⚡ Install focuskeeper-ultimate.user.js (v4.1.0)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)**
 
 ### Option 2: Manual Install
 1. Open [`focuskeeper-ultimate.user.js`](./focuskeeper-ultimate.user.js) and copy the full source.
 2. In Tampermonkey, click **Create a new script**, paste, and press `Cmd/Ctrl + S`.
 3. Press **`Alt + Shift + F`** on any website to open the Control Center.
 
-> **Upgrading from FocusKeeper v1 / v2?** Simply install v4.0.0 and disable your older script — all existing rules, hit counters, schedules, and statistics migrate automatically while keeping your legacy storage intact as a read-only backup.
+> **Upgrading from FocusKeeper v1 / v2 / v4.0?** Simply install v4.1.0 and disable any older version — all existing rules, hit counters, schedules, and statistics migrate automatically (with automatic duplicate merging) while keeping legacy storage intact as a read-only backup.
 
 ---
 

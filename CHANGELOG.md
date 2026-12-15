@@ -1,7 +1,24 @@
 # Changelog
 
+## v4.1.0 (2026-12-15)
+- **Airtight Canonical & Cross-Category Deduplication**:
+  - Unified canonical normalizer (`normalizeRuleValue` + `getRuleDedupeKey`) eliminates duplicates across case, Unicode NFKC fullwidth variants, invisible zero-width chars, redundant whitespace, `http(s)://`, leading `www.`, trailing `/`, `?query`/`#hash` tails, and equivalent regex formats (`re:foo` vs `/foo/i`).
+  - Blocks duplicate creation across **every** entry point: Add Rule form (including same-batch duplicates like `youtube.com, www.youtube.com`), cross-blocking-category duplicates (`Domains` ↔ `URLs` ↔ `Keywords`), inline rule editing, Visual Element Picker, Curated Pack import, and Smart-Merge JSON import.
+  - Automatic self-healing deduplication on load/upgrade cleanly merges any legacy duplicate rules while preserving combined hit counts and enabled state.
+  - Persistent Add Rule form state (no longer snaps back to `Domain` after adding a keyword/URL) + real-time inline duplicate, syntax, and normalization feedback bar.
+- **100% Global Curated Rule Packs & CSS Purifier Presets**:
+  - Replaced regional domestic sites with 6 truly global packs: **Video & Short-Form Detox**, **Social Media & Endless Feeds**, **Gaming & Live Streams**, **Impulse Shopping Guard**, **News & Rabbit Holes**, and **Work-Adjacent Time Sinks**.
+  - Updated all 6 surgical CSS feed-purifier presets for top global platforms: **YouTube**, **X / Twitter**, **Reddit**, **Instagram**, **LinkedIn**, and **Facebook**.
+  - Curated Pack & CSS Preset buttons now display live already-added counts (`Import N new (M added)` / `✓ All Added`) to prevent repeat-import noise.
+- **Product & UX Upgrades**:
+  - **Dashboard Live Timers & Daily Quotas Card**: Displays active snoozes / One Sec passes with one-click **Relock**, plus real-time Daily Quota progress bars.
+  - **Custom Profile Management**: Prevents duplicate profile names and adds one-click deletion (`✕`) for custom profiles (safely disabled during Deep Focus Lock).
+  - **Rules Studio Power Controls**: Added Action Mode filter dropdown (`All Actions / Block / One Sec / Quota / Redirect / Grayscale`) and amber `Whitelisted` conflict badges when an active whitelist entry overrides a blocking rule.
+  - **Customizable Focus Shield Quotes**: Add, remove, or reset rotating Focus Shield reminder quotes inside Discipline settings.
+  - **Live Focus Shield Cooldown Ticking**: Snooze cooldown countdown now ticks down smoothly every second on the Focus Shield and automatically re-enables at `00:00`.
+
 ## v4.0.0 (2026-12-02)
-- **Global Open-Source Release**: Complete English localization and global-first curated distraction packs & surgical CSS feed-purifier presets (YouTube, X/Twitter, Reddit, Instagram, LinkedIn, Bilibili).
+- **Global Open-Source Release**: Complete English localization and curated distraction packs & surgical CSS feed-purifier presets.
 - **0ms Zero-Flicker Armor & Anti-Tamper Engine**:
   - Synchronous `document-start` pre-paint cloak hides distracting pages before first paint inside a `mode: 'closed'` Shadow DOM.
   - Self-healing DOM sentinel automatically rebuilds the shield if deleted or hidden (`display:none` / `hidden`) via DevTools.

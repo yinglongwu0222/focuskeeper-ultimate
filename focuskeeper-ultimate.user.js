@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FocusKeeper Ultimate — Attention Firewall & Distraction Blocker
 // @namespace    https://github.com/yinglongwu0222/focuskeeper-ultimate
-// @version      4.0.0
+// @version      4.1.0
 // @description  Production-grade universal attention firewall & distraction blocker: 0ms zero-flicker shield, DOM anti-tamper self-healing, HTML5 media & WebAudio silencer, 6-type compiled rule engine (root domain, exact host, URL glob, regex with ReDoS guard, keyword, surgical CSS element purifier, whitelist), 5 action modes (Full Shield, One Sec Breathing Gate, Daily Time Quota, Productivity Redirect, Dopamine-Detox Grayscale), visual element picker, Pomodoro timer + irrevocable Deep Focus Lock + Nuclear Whitelist-Only mode, 5-level friction gates, multi-slot schedules, cross-tab active-time tracking & sync, 14-day & 24h SVG analytics, 100% pure DOM zero-innerHTML CSP/TrustedTypes safety, and lossless v1/v2 migration.
 // @author       yinglongwu0222
 // @license      Non-Commercial Open Source (Personal Use Only; see LICENSE)
@@ -35,7 +35,7 @@
     /* =========================================================================
      * 1. Constants, Pristine Primitives & Zero-innerHTML DOM/SVG Engine
      * ========================================================================= */
-    const VERSION = '4.0.0';
+    const VERSION = '4.1.0';
     const STORAGE_KEY = 'focus_keeper_ultimate_v4';
     const LEASE_KEY = 'focus_keeper_ult4_lease';
     const LEGACY_V2_KEY = 'focus_keeper_pro_v2';
@@ -350,43 +350,52 @@
         {
             id: 'pack_video',
             name: 'Video & Short-Form Detox',
-            desc: 'YouTube, TikTok, Netflix, Twitch, Bilibili, Vimeo, Dailymotion, Douyin',
+            desc: 'YouTube, TikTok, Netflix, Twitch, Disney+, Prime Video, Hulu, Vimeo',
             action: 'onesec',
             type: 'domains',
-            items: ['youtube.com', 'tiktok.com', 'netflix.com', 'twitch.tv', 'bilibili.com', 'vimeo.com', 'dailymotion.com', 'douyin.com']
+            items: ['youtube.com', 'tiktok.com', 'netflix.com', 'twitch.tv', 'disneyplus.com', 'primevideo.com', 'hulu.com', 'vimeo.com']
         },
         {
             id: 'pack_social',
             name: 'Social Media & Endless Feeds',
-            desc: 'X/Twitter, Instagram, Reddit, Facebook, Threads, LinkedIn, Weibo, Xiaohongshu',
+            desc: 'X/Twitter, Instagram, Reddit, Facebook, Threads, Bluesky, Pinterest, Tumblr',
             action: 'block',
             type: 'domains',
-            items: ['x.com', 'twitter.com', 'instagram.com', 'reddit.com', 'facebook.com', 'threads.net', 'linkedin.com', 'weibo.com', 'xiaohongshu.com']
+            items: ['x.com', 'twitter.com', 'instagram.com', 'reddit.com', 'facebook.com', 'threads.net', 'bsky.app', 'pinterest.com', 'tumblr.com']
         },
         {
             id: 'pack_gaming',
             name: 'Gaming & Live Streams',
-            desc: 'Twitch, Steam Store, Kick, Discord, IGN, Kotaku, PC Gamer',
+            desc: 'Twitch, Kick, Steam Store, Discord, IGN, Kotaku, PC Gamer, Chess.com',
             action: 'block',
             type: 'domains',
-            items: ['twitch.tv', 'store.steampowered.com', 'kick.com', 'discord.com', 'ign.com', 'kotaku.com', 'pcgamer.com']
+            items: ['twitch.tv', 'kick.com', 'store.steampowered.com', 'discord.com', 'ign.com', 'kotaku.com', 'pcgamer.com', 'chess.com']
         },
         {
             id: 'pack_shopping',
             name: 'Impulse Shopping Guard',
-            desc: 'Amazon, eBay, AliExpress, Etsy, Temu, Shein, Taobao, JD',
+            desc: 'Amazon, eBay, Etsy, AliExpress, Walmart, Target, Best Buy, Temu, Shein',
             action: 'quota',
             quotaMinutes: 10,
             type: 'domains',
-            items: ['amazon.com', 'ebay.com', 'aliexpress.com', 'etsy.com', 'temu.com', 'shein.com', 'taobao.com', 'jd.com']
+            items: ['amazon.com', 'ebay.com', 'etsy.com', 'aliexpress.com', 'walmart.com', 'target.com', 'bestbuy.com', 'temu.com', 'shein.com']
         },
         {
             id: 'pack_news',
             name: 'News & Rabbit Holes',
-            desc: 'Hacker News, CNN, BBC, The Verge, BuzzFeed, 9GAG, Zhihu',
+            desc: 'Hacker News, CNN, BBC, NYTimes, The Guardian, The Verge, BuzzFeed, 9GAG',
             action: 'grayscale',
             type: 'domains',
-            items: ['news.ycombinator.com', 'cnn.com', 'bbc.com', 'theverge.com', 'buzzfeed.com', '9gag.com', 'zhihu.com']
+            items: ['news.ycombinator.com', 'cnn.com', 'bbc.com', 'nytimes.com', 'theguardian.com', 'theverge.com', 'buzzfeed.com', '9gag.com']
+        },
+        {
+            id: 'pack_work_sinks',
+            name: 'Work-Adjacent Time Sinks',
+            desc: 'LinkedIn, Product Hunt, Medium, Substack, Quora, Goodreads',
+            action: 'quota',
+            quotaMinutes: 15,
+            type: 'domains',
+            items: ['linkedin.com', 'producthunt.com', 'medium.com', 'substack.com', 'quora.com', 'goodreads.com']
         }
     ];
 
@@ -422,10 +431,10 @@
             selector: '.scaffold-finite-scroll__content, #feed-news-module, aside.scaffold-layout__aside'
         },
         {
-            id: 'css_bili_feed',
-            label: 'Bilibili — Hide Home Feed & Trending',
-            val: 'bilibili.com',
-            selector: '.recommended-container_floor-aside, .feed2, .trending, .search-panel .trending'
+            id: 'css_fb_feed',
+            label: 'Facebook — Hide News Feed, Stories & Reels',
+            val: 'facebook.com',
+            selector: '[role="feed"], [aria-label="Stories"], [aria-label="Reels"]'
         }
     ];
 
@@ -545,7 +554,7 @@
 
     function normalizeRuleItem(item, type) {
         if (typeof item === 'string') {
-            const val = item.trim();
+            const val = normalizeRuleValue(item, type);
             if (!val) return null;
             if (type === 'whitelist') {
                 return { id: uid('w'), val, enabled: true, profiles: [], note: '', createdAt: Date.now() };
@@ -566,11 +575,11 @@
             };
         }
         if (!item || typeof item !== 'object') return null;
-        const val = typeof item.val === 'string' ? item.val.trim() : '';
+        const val = typeof item.val === 'string' ? normalizeRuleValue(item.val, type) : '';
         if (!val) return null;
 
         const profiles = Array.isArray(item.profiles)
-            ? item.profiles.filter((p) => typeof p === 'string' && p.trim())
+            ? Array.from(new Set(item.profiles.filter((p) => typeof p === 'string' && p.trim())))
             : [];
 
         if (type === 'whitelist') {
@@ -585,7 +594,7 @@
         }
 
         if (type === 'css') {
-            const selector = typeof item.selector === 'string' ? item.selector.trim() : '';
+            const selector = typeof item.selector === 'string' ? normalizeCssSelector(item.selector) : '';
             if (!selector) return null;
             return {
                 id: typeof item.id === 'string' && item.id ? item.id : uid('c'),
@@ -616,19 +625,46 @@
 
     function normalizeRuleList(list, type) {
         if (!Array.isArray(list)) return [];
-        const seen = new Set();
+        const byKey = new Map();
         const out = [];
         for (const raw of list) {
             const norm = normalizeRuleItem(raw, type);
             if (!norm) continue;
-            const dedupeKey = type === 'css'
-                ? `${norm.val.toLowerCase()}||${norm.selector}`
-                : norm.val.toLowerCase();
-            if (seen.has(dedupeKey)) continue;
-            seen.add(dedupeKey);
+            const dedupeKey = getRuleDedupeKey(type, norm.val, norm.selector || '');
+            const prev = byKey.get(dedupeKey);
+            if (prev) {
+                // Merge duplicates cleanly without losing hit counts or enabled state
+                prev.enabled = prev.enabled || norm.enabled;
+                if ('hits' in prev && 'hits' in norm) prev.hits += norm.hits;
+                if ('snoozeUntil' in prev && 'snoozeUntil' in norm) {
+                    prev.snoozeUntil = Math.max(prev.snoozeUntil, norm.snoozeUntil);
+                }
+                continue;
+            }
+            byKey.set(dedupeKey, norm);
             out.push(norm);
         }
         return out;
+    }
+
+    function dedupeBlockingRulesAcrossCategories(rulesObj) {
+        // Priority: domains > urls > keywords — eliminate accidental cross-category duplicates
+        const seen = new Map();
+        for (const cat of ['domains', 'urls', 'keywords']) {
+            const kept = [];
+            for (const rule of rulesObj[cat]) {
+                const key = getRuleDedupeKey(cat, rule.val);
+                const prev = seen.get(key);
+                if (prev) {
+                    prev.enabled = prev.enabled || rule.enabled;
+                    prev.hits = (prev.hits || 0) + (rule.hits || 0);
+                    continue;
+                }
+                seen.set(key, rule);
+                kept.push(rule);
+            }
+            rulesObj[cat] = kept;
+        }
     }
 
     function normalizeSchedules(list) {
@@ -684,6 +720,7 @@
         base.rules.domains = normalizeRuleList(r.domains, 'domains');
         base.rules.urls = normalizeRuleList(r.urls, 'urls');
         base.rules.keywords = normalizeRuleList(r.keywords, 'keywords');
+        dedupeBlockingRulesAcrossCategories(base.rules);
         base.rules.css = normalizeRuleList(r.css, 'css');
         base.rules.whitelist = normalizeRuleList(r.whitelist, 'whitelist');
 
@@ -1073,19 +1110,118 @@
         return m ? m.test(targetStr) : false;
     }
 
+    const INVISIBLE_CHARS_RE = /[\u200B-\u200D\uFEFF\u00AD\u2060]/g;
+
+    function cleanText(raw) {
+        let s = String(raw || '').replace(INVISIBLE_CHARS_RE, '');
+        if (typeof s.normalize === 'function') {
+            try { s = s.normalize('NFKC'); } catch (_) {}
+        }
+        return s.replace(/\s+/g, ' ').trim();
+    }
+
     function normalizeDomainInput(raw) {
-        let val = String(raw || '').trim();
+        let val = cleanText(raw);
         if (!val) return '';
         if (val.startsWith('re:') || REGEX_LITERAL_RE.test(val)) return val;
         const exact = val.startsWith('!');
         if (exact) val = val.slice(1).trim();
         val = val.toLowerCase()
-            .replace(/^[a-z]+:\/\//, '')
-            .replace(/\/.*$/, '')
+            .replace(/^[a-z][a-z0-9+.-]*:\/\//, '')
+            .replace(/[/?#].*$/, '')
             .replace(/:\d+$/, '')
             .replace(/^\.+|\.+$/g, '');
+        // Strip www. for standard root-domain matching unless user explicitly requested !exact or wildcard
+        if (!exact && !val.includes('*')) {
+            val = val.replace(/^www\./, '');
+        }
         if (!val) return '';
         return exact ? `!${val}` : val;
+    }
+
+    function normalizeUrlInput(raw) {
+        let val = cleanText(raw);
+        if (!val) return '';
+        if (val.startsWith('re:') || REGEX_LITERAL_RE.test(val)) return val;
+        val = safeDecode(val).replace(INVISIBLE_CHARS_RE, '').replace(/\s+/g, ' ').trim();
+        val = val.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
+        if (val.length > 1 && val.endsWith('/') && !val.endsWith('*/')) {
+            val = val.replace(/\/+$/, '');
+        }
+        return val;
+    }
+
+    function normalizeCssSelector(raw) {
+        return cleanText(raw).replace(/\s*,\s*/g, ', ').replace(/\s*>\s*/g, ' > ');
+    }
+
+    function normalizeRuleValue(raw, type) {
+        if (type === 'domains') return normalizeDomainInput(raw);
+        if (type === 'css') {
+            const cleaned = cleanText(raw);
+            return cleaned === '*' ? '*' : normalizeDomainInput(cleaned);
+        }
+        if (type === 'urls') return normalizeUrlInput(raw);
+        if (type === 'whitelist') {
+            const cleaned = cleanText(raw);
+            if (!cleaned) return '';
+            if (cleaned.startsWith('re:') || REGEX_LITERAL_RE.test(cleaned)) return cleaned;
+            if (/^https?:\/\//i.test(cleaned) || /^www\./i.test(cleaned)) {
+                return normalizeUrlInput(cleaned);
+            }
+            return cleaned;
+        }
+        return cleanText(raw);
+    }
+
+    function getRuleDedupeKey(type, val, selector = '') {
+        const normVal = normalizeRuleValue(val, type);
+        if (type === 'css') {
+            return `${normVal.toLowerCase()}||${normalizeCssSelector(selector)}`;
+        }
+        if (normVal.startsWith('re:')) {
+            return `regex:i:${normVal.slice(3)}`;
+        }
+        const reMatch = normVal.match(REGEX_LITERAL_RE);
+        if (reMatch) {
+            const flags = Array.from(new Set((reMatch[2] || 'i').replace(/g/g, '').split(''))).sort().join('');
+            return `regex:${flags}:${reMatch[1]}`;
+        }
+        return normVal.toLowerCase();
+    }
+
+    const BLOCKING_CATEGORIES = ['domains', 'urls', 'keywords'];
+
+    function findDuplicateRule(state, type, rawVal, options = {}) {
+        const excludeId = options.excludeId || null;
+        const selector = options.selector || '';
+        const normVal = normalizeRuleValue(rawVal, type);
+        if (!normVal) return null;
+        const targetKey = getRuleDedupeKey(type, normVal, selector);
+
+        // 1. Check same category first
+        for (const r of state.rules[type] || []) {
+            if (excludeId && r.id === excludeId) continue;
+            if (getRuleDedupeKey(type, r.val, r.selector || '') === targetKey) {
+                return { matchType: type, rule: r, sameCategory: true };
+            }
+        }
+
+        // 2. For blocking categories (domains / urls / keywords), prevent accidental cross-category duplicates
+        if (BLOCKING_CATEGORIES.includes(type)) {
+            for (const otherType of BLOCKING_CATEGORIES) {
+                if (otherType === type) continue;
+                for (const r of state.rules[otherType] || []) {
+                    if (excludeId && r.id === excludeId) continue;
+                    const otherKey = getRuleDedupeKey(otherType, r.val);
+                    if (otherKey === targetKey) {
+                        return { matchType: otherType, rule: r, sameCategory: false };
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 
     function matchDomain(pattern, host) {
@@ -1818,12 +1954,28 @@
 
         const commitSelection = () => {
             if (!currentSelector) return;
-            const rootDomain = extractRootDomain(location.hostname) || location.hostname;
-            const state = loadState();
+            const rootDomain = normalizeDomainInput(extractRootDomain(location.hostname) || location.hostname) || location.hostname;
+            const normSel = normalizeCssSelector(currentSelector);
+            const state = loadState(true);
+            const dup = findDuplicateRule(state, 'css', rootDomain, { selector: normSel });
+            if (dup) {
+                const wasDisabled = !dup.rule.enabled;
+                dup.rule.enabled = true;
+                saveState(state);
+                stopElementPicker();
+                runGuard();
+                showToast(
+                    wasDisabled
+                        ? `Re-enabled existing CSS purifier on ${rootDomain}`
+                        : `Already hidden on ${rootDomain} (duplicate skipped)`,
+                    'info'
+                );
+                return;
+            }
             const newRule = {
                 id: uid('c'),
                 val: rootDomain,
-                selector: currentSelector,
+                selector: normSel,
                 label: `Picked element (${rootDomain})`,
                 enabled: true,
                 profiles: [],
@@ -1836,7 +1988,7 @@
             showToast(`Hidden selected element on ${rootDomain}`, 'success', {
                 actionLabel: 'Undo',
                 onAction: () => {
-                    const st = loadState();
+                    const st = loadState(true);
                     st.rules.css = st.rules.css.filter((r) => r.id !== newRule.id);
                     saveState(st);
                     runGuard();
@@ -2824,7 +2976,7 @@
         ]));
 
         const frictionBox = el('div', { className: 'friction-box' });
-        shieldRefs = { frictionBox, lockClockEl };
+        shieldRefs = { frictionBox, lockClockEl, snoozeBtn: null, snoozeTextEl: null };
 
         const cardChildren = [
             el('div', { className: 'status-row' }, statusPills),
@@ -2912,7 +3064,10 @@
                 const remainTag = snoozeCheck.ok && snoozeCheck.remainToday !== null
                     ? ` (${snoozeCheck.remainToday} left)`
                     : '';
-                btns.push(el('button', {
+                const snoozeTextEl = el('span', {
+                    textContent: snoozeCheck.ok ? `Snooze ${snoozeMins}m${remainTag}` : snoozeCheck.reason
+                });
+                const snoozeBtn = el('button', {
                     className: 'btn-snooze',
                     disabled: !snoozeCheck.ok,
                     title: snoozeCheck.ok ? `Snooze for ${snoozeMins} minutes` : snoozeCheck.reason,
@@ -2926,10 +3081,10 @@
                             grantSnooze(res.typeKey, res.rule.id, snoozeMins, reason);
                         });
                     }
-                }, [
-                    svgIcon('clock', 15),
-                    snoozeCheck.ok ? `Snooze ${snoozeMins}m${remainTag}` : snoozeCheck.reason
-                ]));
+                }, [svgIcon('clock', 15), snoozeTextEl]);
+                shieldRefs.snoozeBtn = snoozeBtn;
+                shieldRefs.snoozeTextEl = snoozeTextEl;
+                btns.push(snoozeBtn);
             }
 
             btns.push(el('button', {
@@ -2976,7 +3131,16 @@
                 // Focus Lock just expired — rebuild shield to restore controls
                 currentShieldKey = '';
                 runGuard();
+                return;
             }
+        }
+        if (shieldRefs.snoozeBtn && shieldRefs.snoozeTextEl) {
+            const check = canSnoozeNow(state);
+            const mins = state.settings.snoozeMinutes || 5;
+            const remainTag = check.ok && check.remainToday !== null ? ` (${check.remainToday} left)` : '';
+            shieldRefs.snoozeBtn.disabled = !check.ok;
+            shieldRefs.snoozeBtn.title = check.ok ? `Snooze for ${mins} minutes` : check.reason;
+            shieldRefs.snoozeTextEl.textContent = check.ok ? `Snooze ${mins}m${remainTag}` : check.reason;
         }
     }
 
@@ -3922,12 +4086,12 @@
         .btn-del.confirming { background: var(--danger); color: #fff; }
 
         /* Profile Cards */
-        .profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
+        .profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 8px; }
         .prof-card {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 12px;
+            padding: 9px 11px;
             border-radius: 11px;
             border: 1px solid var(--border);
             background: var(--bg-elev);
@@ -3941,6 +4105,69 @@
         .prof-card:hover { border-color: var(--border-strong); }
         .prof-card.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
         .prof-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+        .prof-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+        .prof-del {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .prof-del:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger); }
+
+        /* Live input feedback, active quotas & conflict badges */
+        .live-hint {
+            margin-top: 7px;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: none;
+        }
+        .live-hint.show { display: block; }
+        .live-hint.tone-info { background: var(--info-soft); color: var(--info); }
+        .live-hint.tone-warn { background: var(--warn-soft); color: var(--warn); }
+        .live-hint.tone-danger { background: var(--danger-soft); color: var(--danger); }
+        .conflict-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--warn-soft);
+            color: var(--warn);
+            flex-shrink: 0;
+        }
+        .quota-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 11px;
+            border-radius: 10px;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        .quota-track { flex: 1; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; min-width: 70px; }
+        .quota-fill { height: 100%; border-radius: 999px; background: var(--warn); transition: width 0.3s ease; }
+        .quota-fill.exhausted { background: var(--danger); }
+        .quote-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: var(--text-sub);
+        }
 
         /* Pomodoro Display */
         .pomo-clock {
@@ -4196,6 +4423,10 @@
     const uiState = {
         activeTab: 'dashboard',      // 'dashboard' | 'rules' | 'discipline' | 'analytics' | 'system'
         ruleSubTab: 'all',           // 'all' | 'domains' | 'urls' | 'keywords' | 'css' | 'whitelist'
+        actionFilter: 'all',         // 'all' | 'block' | 'onesec' | 'quota' | 'redirect' | 'grayscale'
+        addRuleType: 'domains',      // persisted across re-renders so multi-rule entry never resets dropdown!
+        addRuleAction: 'block',
+        addRuleProfile: '',
         searchQuery: '',
         pendingDeleteId: null,
         editingRuleKey: null,        // `${type}:${id}`
@@ -4223,23 +4454,31 @@
     }
 
     function addRulesBatch(type, rawText, options = {}) {
-        const state = loadState();
-        const isRegexSingle = rawText.startsWith('re:') || REGEX_LITERAL_RE.test(rawText.trim());
+        const state = loadState(true);
+        const trimmedRaw = String(rawText || '').trim();
+        const isRegexSingle = trimmedRaw.startsWith('re:') || REGEX_LITERAL_RE.test(trimmedRaw);
         const parts = (type === 'css' || isRegexSingle)
-            ? [rawText.trim()]
-            : rawText.split(/[,，\n]+/).map((s) => s.trim()).filter(Boolean);
+            ? [trimmedRaw]
+            : trimmedRaw.split(/[,，\n]+/).map((s) => s.trim()).filter(Boolean);
 
+        const seenInBatch = new Set();
         let added = 0;
         let reactivated = 0;
+        let updated = 0;
+        let duplicates = 0;
+        let crossDupSample = null;
+        let sameDupSample = null;
         const errors = [];
 
         for (const rawItem of parts) {
-            let val = rawItem;
-            if (type === 'domains') {
-                val = normalizeDomainInput(rawItem);
-            }
+            const val = normalizeRuleValue(rawItem, type);
             if (!val) continue;
 
+            const selector = type === 'css' ? normalizeCssSelector(options.selector || '') : '';
+            if (type === 'css' && !selector) {
+                errors.push('CSS Purify rules require a CSS selector');
+                continue;
+            }
             if (type !== 'css') {
                 const check = validatePatternSyntax(val);
                 if (!check.ok) {
@@ -4248,42 +4487,73 @@
                 }
             }
 
-            if (type === 'css') {
-                const selector = String(options.selector || '').trim();
-                if (!selector) {
-                    errors.push('CSS Purify rules require a CSS selector');
+            // Deduplicate within the same batch input (e.g. "youtube.com, www.youtube.com")
+            const batchKey = getRuleDedupeKey(type, val, selector);
+            if (seenInBatch.has(batchKey)) {
+                duplicates++;
+                continue;
+            }
+            seenInBatch.add(batchKey);
+
+            // Check existing rules in same category AND across blocking categories (domains/urls/keywords)
+            const dup = findDuplicateRule(state, type, val, { selector });
+            if (dup) {
+                if (!dup.sameCategory) {
+                    duplicates++;
+                    if (!crossDupSample) {
+                        crossDupSample = { val: dup.rule.val, catLabel: TYPE_META[dup.matchType]?.label || dup.matchType };
+                    }
                     continue;
                 }
-                const exist = state.rules.css.find((r) => r.val.toLowerCase() === val.toLowerCase() && r.selector === selector);
-                if (exist) {
-                    exist.enabled = true;
-                    reactivated++;
+
+                const existing = dup.rule;
+                if (options.skipIfExists) {
+                    duplicates++;
+                    if (!sameDupSample) sameDupSample = existing.val;
+                    continue;
+                }
+
+                const wasInactive = !existing.enabled || (existing.snoozeUntil && existing.snoozeUntil > Date.now());
+                const wantsActionChange = Boolean(
+                    type !== 'whitelist'
+                    && type !== 'css'
+                    && options.action
+                    && VALID_ACTIONS.has(options.action)
+                    && existing.action !== options.action
+                );
+                const wantsQuotaChange = Boolean(
+                    type !== 'whitelist'
+                    && type !== 'css'
+                    && options.action === 'quota'
+                    && options.quotaMinutes
+                    && existing.quotaMinutes !== clamp(options.quotaMinutes, 1, 720, 15)
+                );
+
+                if (wasInactive || wantsActionChange || wantsQuotaChange) {
+                    existing.enabled = true;
+                    if ('snoozeUntil' in existing) existing.snoozeUntil = 0;
+                    if (wantsActionChange) existing.action = options.action;
+                    if (wantsQuotaChange) existing.quotaMinutes = clamp(options.quotaMinutes, 1, 720, 15);
+                    if (wasInactive) reactivated++;
+                    else updated++;
                 } else {
-                    state.rules.css.unshift({
-                        id: uid('c'),
-                        val,
-                        selector,
-                        label: options.label || `${val} CSS purifier`,
-                        enabled: true,
-                        profiles: options.profileId ? [options.profileId] : [],
-                        createdAt: Date.now()
-                    });
-                    added++;
+                    duplicates++;
+                    if (!sameDupSample) sameDupSample = existing.val;
                 }
                 continue;
             }
 
-            const existing = state.rules[type].find((r) => r.val.toLowerCase() === val.toLowerCase());
-            if (existing) {
-                existing.enabled = true;
-                if ('snoozeUntil' in existing) existing.snoozeUntil = 0;
-                if (options.action && VALID_ACTIONS.has(options.action) && type !== 'whitelist') {
-                    existing.action = options.action;
-                }
-                if (options.quotaMinutes && type !== 'whitelist') {
-                    existing.quotaMinutes = clamp(options.quotaMinutes, 1, 720, 15);
-                }
-                reactivated++;
+            if (type === 'css') {
+                state.rules.css.unshift({
+                    id: uid('c'),
+                    val,
+                    selector,
+                    label: options.label || `${val} CSS purifier`,
+                    enabled: true,
+                    profiles: options.profileId ? [options.profileId] : [],
+                    createdAt: Date.now()
+                });
+                added++;
             } else if (type === 'whitelist') {
                 state.rules.whitelist.unshift({
                     id: uid('w'),
@@ -4312,14 +4582,33 @@
             }
         }
 
-        saveState(state);
+        if (added > 0 || reactivated > 0 || updated > 0) {
+            saveState(state);
+        }
+
         if (errors.length) {
             showToast(errors[0], 'danger', { duration: 4000 });
         } else if (added > 0) {
-            showToast(`Added ${added} rule${added === 1 ? '' : 's'}${reactivated ? ` (${reactivated} reactivated)` : ''}`, 'success');
+            const notes = [];
+            if (reactivated) notes.push(`${reactivated} reactivated`);
+            if (updated) notes.push(`${updated} updated`);
+            if (duplicates) notes.push(`${duplicates} duplicate${duplicates === 1 ? '' : 's'} skipped`);
+            showToast(`Added ${added} rule${added === 1 ? '' : 's'}${notes.length ? ` (${notes.join(', ')})` : ''}`, 'success');
         } else if (reactivated > 0) {
-            showToast(`Rule already exists — reactivated (${reactivated})`, 'info');
+            showToast(`Reactivated ${reactivated} paused rule${reactivated === 1 ? '' : 's'}`, 'info');
+        } else if (updated > 0) {
+            showToast(`Updated ${updated} existing rule${updated === 1 ? '' : 's'}`, 'info');
+        } else if (crossDupSample) {
+            showToast(`Already exists in ${crossDupSample.catLabel}: "${crossDupSample.val}" (duplicate skipped)`, 'warn');
+        } else if (duplicates > 0) {
+            showToast(
+                sameDupSample
+                    ? `Already exists: "${sameDupSample}" (duplicate skipped)`
+                    : `Skipped ${duplicates} duplicate rule${duplicates === 1 ? '' : 's'}`,
+                'warn'
+            );
         }
+
         if (managerHost) renderManagerBody();
         runGuard();
     }
@@ -4762,7 +5051,80 @@
 
         container.appendChild(el('div', { className: 'grid-2' }, [pomoCard, lockCard]));
 
-        // 3. Multi-profile switcher
+        // 3. Active Snoozes & Daily Quotas Live Overview
+        const nowTs = Date.now();
+        const activePasses = [];
+        const quotaRules = [];
+        for (const cat of BLOCKING_CATEGORIES) {
+            for (const rule of state.rules[cat]) {
+                if (!rule.enabled) continue;
+                if (!locked && rule.snoozeUntil > nowTs) {
+                    activePasses.push({ kind: 'snooze', cat, rule, until: rule.snoozeUntil });
+                }
+                const oneUntil = state.runtime.oneSecPassUntil[rule.id] || 0;
+                if (!locked && oneUntil > nowTs) {
+                    activePasses.push({ kind: 'onesec', cat, rule, until: oneUntil });
+                }
+                if (rule.action === 'quota') {
+                    quotaRules.push({ cat, rule });
+                }
+            }
+        }
+
+        if (activePasses.length || quotaRules.length) {
+            const liveRows = [];
+            for (const ap of activePasses) {
+                liveRows.push(el('div', { className: 'quota-row' }, [
+                    el('span', { className: `act-badge ${ap.kind === 'snooze' ? 'act-warn' : 'act-info'}`, textContent: ap.kind === 'snooze' ? 'Snoozed' : 'One Sec' }),
+                    el('strong', { style: { flex: '1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, textContent: ap.rule.val }),
+                    el('span', { className: 'muted-text', style: { fontVariantNumeric: 'tabular-nums' }, textContent: `${formatDuration(ap.until - nowTs)} left` }),
+                    el('button', {
+                        className: 'btn btn-sm btn-danger',
+                        textContent: 'Relock',
+                        onClick: () => {
+                            const st = loadState(true);
+                            if (ap.kind === 'snooze') {
+                                const target = st.rules[ap.cat]?.find((x) => x.id === ap.rule.id);
+                                if (target) target.snoozeUntil = 0;
+                            } else {
+                                delete st.runtime.oneSecPassUntil[ap.rule.id];
+                            }
+                            saveState(st);
+                            showToast(`Relocked ${ap.rule.val}`, 'success');
+                            renderManagerBody();
+                            runGuard();
+                        }
+                    })
+                ]));
+            }
+            for (const { rule } of quotaRules.slice(0, 8)) {
+                const totalSec = Math.max(60, (rule.quotaMinutes || 15) * 60);
+                const usedSec = Math.min(totalSec, state.runtime.quotaUsedSec[rule.id] || 0);
+                const pct = Math.min(100, Math.round((usedSec / totalSec) * 100));
+                const remainSec = Math.max(0, totalSec - usedSec);
+                liveRows.push(el('div', { className: 'quota-row' }, [
+                    el('span', { className: 'act-badge act-warn', textContent: 'Quota' }),
+                    el('strong', { style: { width: '135px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, textContent: rule.val }),
+                    el('div', { className: 'quota-track' }, [
+                        el('div', { className: `quota-fill${remainSec <= 0 ? ' exhausted' : ''}`, style: { width: `${pct}%` } })
+                    ]),
+                    el('span', {
+                        className: 'muted-text',
+                        style: { fontVariantNumeric: 'tabular-nums', minWidth: '86px', textAlign: 'right', color: remainSec <= 0 ? 'var(--danger)' : '' },
+                        textContent: remainSec > 0 ? `${formatSeconds(remainSec)} left` : 'Exhausted'
+                    })
+                ]));
+            }
+            container.appendChild(el('div', { className: 'card' }, [
+                el('div', { className: 'card-head' }, [
+                    el('h3', { className: 'card-title' }, [svgIcon('clock', 15), 'Active Timers & Daily Quotas']),
+                    el('span', { className: 'muted-text', textContent: 'Resets automatically at midnight' })
+                ]),
+                ...liveRows
+            ]));
+        }
+
+        // 4. Multi-profile switcher
         const newProfInput = el('input', { type: 'text', placeholder: 'New profile (e.g. Exam Prep)', style: { width: '210px' } });
         container.appendChild(el('div', { className: 'card' }, [
             el('div', { className: 'card-head' }, [
@@ -4772,9 +5134,13 @@
                     el('button', {
                         className: 'btn btn-sm',
                         onClick: () => {
-                            const name = newProfInput.value.trim();
+                            const name = cleanText(newProfInput.value);
                             if (!name) return;
-                            const st = loadState();
+                            const st = loadState(true);
+                            if (st.profiles.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+                                showToast(`Profile "${name}" already exists`, 'warn');
+                                return;
+                            }
                             const palette = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
                             const id = uid('prof');
                             st.profiles.push({
@@ -4796,14 +5162,16 @@
             el('p', { className: 'card-sub', textContent: 'Rules bound to a profile activate only in that mode; unbound rules apply globally across all profiles.' }),
             el('div', { className: 'profile-grid' }, state.profiles.map((p) => {
                 const isAct = p.id === state.activeProfileId;
-                return el('button', {
+                return el('div', {
                     className: `prof-card${isAct ? ' active' : ''}`,
+                    role: 'button',
+                    tabindex: '0',
                     onClick: () => {
                         if (locked && !isAct) {
                             showToast('Cannot switch profiles during Deep Focus Lock', 'warn');
                             return;
                         }
-                        const st = loadState();
+                        const st = loadState(true);
                         st.activeProfileId = p.id;
                         saveState(st);
                         showToast(`Switched to "${p.name}"`, 'info');
@@ -4812,7 +5180,34 @@
                     }
                 }, [
                     el('span', { className: 'prof-dot', style: { background: p.color } }),
-                    el('span', { textContent: p.name })
+                    el('span', { className: 'prof-name', textContent: p.name, title: p.name }),
+                    !p.builtin
+                        ? el('button', {
+                            className: 'prof-del',
+                            disabled: locked,
+                            title: locked ? 'Locked during Deep Focus Lock' : `Delete profile "${p.name}"`,
+                            textContent: '✕',
+                            onClick: (e) => {
+                                e.stopPropagation();
+                                const st = loadState(true);
+                                if (isFocusLocked(st)) return;
+                                st.profiles = st.profiles.filter((x) => x.id !== p.id);
+                                if (st.activeProfileId === p.id) st.activeProfileId = 'default';
+                                for (const cat of ['domains', 'urls', 'keywords', 'css', 'whitelist']) {
+                                    st.rules[cat].forEach((r) => {
+                                        if (Array.isArray(r.profiles)) r.profiles = r.profiles.filter((pid) => pid !== p.id);
+                                    });
+                                }
+                                st.settings.schedules.forEach((sc) => {
+                                    if (sc.profileId === p.id) sc.profileId = '';
+                                });
+                                saveState(st);
+                                showToast(`Deleted profile "${p.name}"`, 'info');
+                                renderManagerBody();
+                                runGuard();
+                            }
+                        })
+                        : null
                 ]);
             }))
         ]));
@@ -4852,33 +5247,50 @@
                 : null
         ]));
 
-        // Drawer A: Curated Rule Packs & CSS Purify Presets
+        // Drawer A: Curated Rule Packs & CSS Purify Presets (with live already-added awareness)
         if (uiState.showPacksDrawer) {
             container.appendChild(el('div', { className: 'drawer' }, [
                 el('div', { className: 'row-between' }, [
-                    el('strong', { style: { fontSize: '13px' }, textContent: 'One-Click Curated Distraction Packs' }),
+                    el('strong', { style: { fontSize: '13px' }, textContent: 'One-Click Curated Global Distraction Packs' }),
                     el('button', { className: 'btn-icon', onClick: () => { uiState.showPacksDrawer = false; renderManagerBody(); } }, [svgIcon('x', 15)])
                 ]),
-                el('div', { className: 'pack-grid' }, RULE_PACKS.map((pk) => el('div', { className: 'pack-card' }, [
-                    el('div', { className: 'row-between' }, [
-                        el('strong', { style: { fontSize: '12.5px' }, textContent: pk.name }),
-                        el('span', { className: `act-badge act-${ACTION_META[pk.action].color}`, textContent: ACTION_META[pk.action].short })
-                    ]),
-                    el('div', { className: 'muted-text', textContent: pk.desc }),
-                    el('button', {
-                        className: 'btn btn-sm btn-soft',
-                        style: { marginTop: '4px' },
-                        textContent: `Import ${pk.items.length} sites`,
-                        onClick: () => addRulesBatch(pk.type, pk.items.join(','), { action: pk.action, quotaMinutes: pk.quotaMinutes || 15 })
-                    })
-                ]))),
+                el('div', { className: 'pack-grid' }, RULE_PACKS.map((pk) => {
+                    const existingCount = pk.items.filter((d) => Boolean(findDuplicateRule(state, pk.type, d))).length;
+                    const newCount = pk.items.length - existingCount;
+                    const allAdded = newCount === 0;
+                    const btnLabel = allAdded
+                        ? `✓ All ${pk.items.length} Added`
+                        : (existingCount > 0 ? `Import ${newCount} new (${existingCount} added)` : `Import ${pk.items.length} sites`);
+                    return el('div', { className: 'pack-card' }, [
+                        el('div', { className: 'row-between' }, [
+                            el('strong', { style: { fontSize: '12.5px' }, textContent: pk.name }),
+                            el('span', { className: `act-badge act-${ACTION_META[pk.action].color}`, textContent: ACTION_META[pk.action].short })
+                        ]),
+                        el('div', { className: 'muted-text', textContent: pk.desc }),
+                        el('button', {
+                            className: `btn btn-sm ${allAdded ? 'btn-success' : 'btn-soft'}`,
+                            disabled: allAdded,
+                            style: { marginTop: '4px' },
+                            textContent: btnLabel,
+                            onClick: () => addRulesBatch(pk.type, pk.items.join(','), {
+                                action: pk.action,
+                                quotaMinutes: pk.quotaMinutes || 15,
+                                skipIfExists: true
+                            })
+                        })
+                    ]);
+                })),
                 el('div', { style: { marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border)' } }, [
                     el('strong', { style: { fontSize: '13px', display: 'block', marginBottom: '8px' }, textContent: 'Surgical CSS Feed-Purifier Presets (Hide addictive feeds without blocking the site)' }),
-                    el('div', { className: 'row' }, CSS_PURIFY_PRESETS.map((cp) => el('button', {
-                        className: 'btn btn-sm',
-                        textContent: `+ ${cp.label}`,
-                        onClick: () => addRulesBatch('css', cp.val, { selector: cp.selector, label: cp.label })
-                    })))
+                    el('div', { className: 'row' }, CSS_PURIFY_PRESETS.map((cp) => {
+                        const already = Boolean(findDuplicateRule(state, 'css', cp.val, { selector: cp.selector }));
+                        return el('button', {
+                            className: `btn btn-sm ${already ? 'btn-success' : ''}`,
+                            disabled: already,
+                            textContent: already ? `✓ ${cp.label}` : `+ ${cp.label}`,
+                            onClick: () => addRulesBatch('css', cp.val, { selector: cp.selector, label: cp.label, skipIfExists: true })
+                        });
+                    }))
                 ])
             ]));
         }
@@ -4924,27 +5336,73 @@
             ]));
         }
 
-        // Add-rule form
+        // Add-rule form (persists chosen Type/Action/Profile & shows live dedupe/syntax validation)
         const typeSelect = el('select', {}, [
-            el('option', { value: 'domains', textContent: 'Domain' }),
-            el('option', { value: 'urls', textContent: 'URL Path' }),
-            el('option', { value: 'keywords', textContent: 'Keyword' }),
-            el('option', { value: 'css', textContent: 'CSS Purify' }),
-            el('option', { value: 'whitelist', textContent: 'Whitelist' })
+            el('option', { value: 'domains', textContent: 'Domain', selected: uiState.addRuleType === 'domains' }),
+            el('option', { value: 'urls', textContent: 'URL Path', selected: uiState.addRuleType === 'urls' }),
+            el('option', { value: 'keywords', textContent: 'Keyword', selected: uiState.addRuleType === 'keywords' }),
+            el('option', { value: 'css', textContent: 'CSS Purify', selected: uiState.addRuleType === 'css' }),
+            el('option', { value: 'whitelist', textContent: 'Whitelist', selected: uiState.addRuleType === 'whitelist' })
         ]);
-        const actionSelect = el('select', {}, Object.entries(ACTION_META).map(([k, v]) => el('option', { value: k, textContent: v.label })));
+        const actionSelect = el('select', {}, Object.entries(ACTION_META).map(([k, v]) => el('option', { value: k, textContent: v.label, selected: uiState.addRuleAction === k })));
         const profSelect = el('select', {}, [
-            el('option', { value: '', textContent: 'All Profiles' }),
-            ...state.profiles.map((p) => el('option', { value: p.id, textContent: p.name }))
+            el('option', { value: '', textContent: 'All Profiles', selected: !uiState.addRuleProfile }),
+            ...state.profiles.map((p) => el('option', { value: p.id, textContent: p.name, selected: uiState.addRuleProfile === p.id }))
         ]);
         const valInput = el('input', { type: 'text', placeholder: 'Domain or pattern (comma batch, !exact.host, * glob, re: or /regex/i)', style: { flex: '1', minWidth: '200px' } });
         const extraSlot = el('div', { className: 'row', style: { width: '100%' } });
+        const liveHint = el('div', { className: 'live-hint' });
 
         let extraSelectorInput = null;
         let extraQuotaInput = null;
         let extraRedirectInput = null;
 
+        const updateLiveHint = () => {
+            const raw = valInput.value.trim();
+            liveHint.className = 'live-hint';
+            liveHint.textContent = '';
+            if (!raw) return;
+
+            const t = typeSelect.value;
+            const isRe = raw.startsWith('re:') || REGEX_LITERAL_RE.test(raw);
+            const firstPart = (t === 'css' || isRe) ? raw : (raw.split(/[,，\n]+/).map((s) => s.trim()).filter(Boolean)[0] || '');
+            if (!firstPart) return;
+
+            const norm = normalizeRuleValue(firstPart, t);
+            if (!norm) return;
+
+            if (t !== 'css') {
+                const syntax = validatePatternSyntax(norm);
+                if (!syntax.ok) {
+                    liveHint.className = 'live-hint show tone-danger';
+                    liveHint.textContent = syntax.error;
+                    return;
+                }
+            }
+
+            const sel = extraSelectorInput ? extraSelectorInput.value.trim() : '';
+            if (t !== 'css' || sel) {
+                const dup = findDuplicateRule(loadState(), t, norm, { selector: sel });
+                if (dup) {
+                    const catName = TYPE_META[dup.matchType]?.label || dup.matchType;
+                    liveHint.className = 'live-hint show tone-warn';
+                    liveHint.textContent = dup.sameCategory
+                        ? `Duplicate detected: "${dup.rule.val}" already exists in ${catName}${dup.rule.enabled ? '' : ' (currently paused — adding will reactivate it)'}.`
+                        : `Cross-category duplicate: "${dup.rule.val}" already exists in ${catName} — duplicate creation will be skipped.`;
+                    return;
+                }
+            }
+
+            if (norm.toLowerCase() !== firstPart.toLowerCase()) {
+                liveHint.className = 'live-hint show tone-info';
+                liveHint.textContent = `Normalized canonical pattern: ${norm}`;
+            }
+        };
+
         const syncAddExtra = () => {
+            uiState.addRuleType = typeSelect.value;
+            uiState.addRuleAction = actionSelect.value;
+            uiState.addRuleProfile = profSelect.value;
             clearNode(extraSlot);
             extraSelectorInput = null;
             extraQuotaInput = null;
@@ -4956,6 +5414,7 @@
             if (t === 'css') {
                 valInput.placeholder = 'Target domain (e.g. youtube.com or * for all sites)';
                 extraSelectorInput = el('input', { type: 'text', placeholder: 'CSS selector to hide (e.g. .trending-sidebar, #comments)', style: { flex: '1' } });
+                extraSelectorInput.addEventListener('input', updateLiveHint);
                 extraSlot.appendChild(extraSelectorInput);
             } else {
                 valInput.placeholder = t === 'domains'
@@ -4970,9 +5429,12 @@
                     extraSlot.appendChild(extraRedirectInput);
                 }
             }
+            updateLiveHint();
         };
         typeSelect.addEventListener('change', syncAddExtra);
         actionSelect.addEventListener('change', syncAddExtra);
+        profSelect.addEventListener('change', () => { uiState.addRuleProfile = profSelect.value; });
+        valInput.addEventListener('input', updateLiveHint);
         syncAddExtra();
 
         const doAdd = () => {
@@ -4987,6 +5449,7 @@
             });
             valInput.value = '';
             if (extraSelectorInput) extraSelectorInput.value = '';
+            updateLiveHint();
         };
         valInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doAdd(); });
 
@@ -4998,10 +5461,11 @@
                 valInput,
                 el('button', { className: 'btn btn-accent', onClick: doAdd }, [svgIcon('plus', 14), 'Add'])
             ]),
-            extraSlot
+            extraSlot,
+            liveHint
         ]));
 
-        // Filter bar + live search (re-renders rows only to preserve input focus)
+        // Filter bar + Action filter + live search (re-renders rows only to preserve input focus)
         const listContainer = el('div');
         const subTabs = [
             { id: 'all', label: 'All' },
@@ -5012,11 +5476,18 @@
             { id: 'whitelist', label: `Whitelist (${state.rules.whitelist.length})` }
         ];
         const pillsWrap = el('div', { className: 'pills' });
+        const actionFilterSelect = el('select', {
+            title: 'Filter by action mode',
+            style: { padding: '6px 8px', fontSize: '12px' }
+        }, [
+            el('option', { value: 'all', textContent: 'All Actions', selected: uiState.actionFilter === 'all' }),
+            ...Object.entries(ACTION_META).map(([k, v]) => el('option', { value: k, textContent: v.short, selected: uiState.actionFilter === k }))
+        ]);
         const searchInput = el('input', {
             type: 'text',
             placeholder: 'Search rules or selectors...',
             value: uiState.searchQuery,
-            style: { width: '210px' }
+            style: { width: '185px' }
         });
 
         const renderRuleRows = () => {
@@ -5025,13 +5496,20 @@
             const isLk = isFocusLocked(st);
             const now = Date.now();
             const q = uiState.searchQuery.trim().toLowerCase();
+            const af = uiState.actionFilter;
             const types = uiState.ruleSubTab === 'all'
                 ? ['domains', 'urls', 'keywords', 'css', 'whitelist']
                 : [uiState.ruleSubTab];
 
+            const activeWhitelistKeys = new Set(
+                st.rules.whitelist.filter((w) => w.enabled).map((w) => getRuleDedupeKey('whitelist', w.val))
+            );
+
             const rows = [];
             for (const type of types) {
                 for (const item of st.rules[type]) {
+                    if (af !== 'all' && type !== 'css' && type !== 'whitelist' && (item.action || 'block') !== af) continue;
+                    if (af !== 'all' && (type === 'css' || type === 'whitelist')) continue;
                     const hay = `${item.val} ${item.selector || ''} ${item.label || ''}`.toLowerCase();
                     if (q && !hay.includes(q)) continue;
                     rows.push({ type, item });
@@ -5039,7 +5517,7 @@
             }
 
             if (!rows.length) {
-                listContainer.appendChild(el('div', { className: 'empty', textContent: q ? 'No matching rules found' : 'No rules in this category yet — add one above or import a Curated Pack' }));
+                listContainer.appendChild(el('div', { className: 'empty', textContent: (q || af !== 'all') ? 'No matching rules found' : 'No rules in this category yet — add one above or import a Curated Pack' }));
                 return;
             }
 
@@ -5089,21 +5567,29 @@
                                 className: 'btn btn-sm btn-accent',
                                 textContent: 'Save',
                                 onClick: () => {
-                                    const fresh = loadState();
+                                    const fresh = loadState(true);
                                     const target = fresh.rules[type]?.find((r) => r.id === item.id);
                                     if (!target) return;
-                                    const nv = type === 'domains' ? normalizeDomainInput(eVal.value) : eVal.value.trim();
+                                    const nv = normalizeRuleValue(eVal.value, type);
                                     if (!nv) { showToast('Pattern cannot be empty', 'warn'); return; }
+                                    const ns = eSel ? normalizeCssSelector(eSel.value) : '';
+                                    if (type === 'css' && !ns) { showToast('CSS selector cannot be empty', 'warn'); return; }
                                     if (type !== 'css') {
                                         const chk = validatePatternSyntax(nv);
                                         if (!chk.ok) { showToast(chk.error, 'danger'); return; }
+                                    }
+                                    const dup = findDuplicateRule(fresh, type, nv, { excludeId: target.id, selector: ns });
+                                    if (dup) {
+                                        const catLabel = TYPE_META[dup.matchType]?.label || dup.matchType;
+                                        showToast(`Duplicate rule: "${dup.rule.val}" already exists in ${catLabel}`, 'warn');
+                                        return;
                                     }
                                     target.val = nv;
                                     target.profiles = eProf.value ? [eProf.value] : [];
                                     if (eAct) target.action = eAct.value;
                                     if (eQuota) target.quotaMinutes = clamp(eQuota.value, 1, 720, 15);
                                     if (eRedir) target.redirectUrl = eRedir.value.trim();
-                                    if (eSel && eSel.value.trim()) target.selector = eSel.value.trim();
+                                    if (eSel && ns) target.selector = ns;
                                     saveState(fresh);
                                     uiState.editingRuleKey = null;
                                     showToast('Rule updated', 'success');
@@ -5133,6 +5619,9 @@
                 }
 
                 const isConfirming = uiState.pendingDeleteId === rowKey;
+                const isWhitelistOverridden = BLOCKING_CATEGORIES.includes(type)
+                    && item.enabled
+                    && activeWhitelistKeys.has(getRuleDedupeKey(type, item.val));
                 listContainer.appendChild(el('div', { className: `rule-row${item.enabled ? '' : ' off'}` }, [
                     el('div', { className: 'rule-main' }, [
                         el('span', { className: `tag ${tm.cls}`, textContent: tm.label }),
@@ -5157,6 +5646,9 @@
                             })
                             : null,
                         el('span', { className: 'rule-val', textContent: type === 'css' ? `${item.val} · ${item.label}` : item.val }),
+                        isWhitelistOverridden
+                            ? el('span', { className: 'conflict-pill', title: 'An active Whitelist rule matches this exact pattern and takes priority', textContent: 'Whitelisted' })
+                            : null,
                         profTag ? el('span', { className: 'kbd', textContent: profTag }) : null,
                         type === 'css' ? el('div', { className: 'rule-sub', textContent: item.selector, title: item.selector }) : null
                     ]),
@@ -5229,12 +5721,19 @@
             });
             pillsWrap.appendChild(btn);
         }
+        actionFilterSelect.addEventListener('change', () => {
+            uiState.actionFilter = actionFilterSelect.value;
+            renderRuleRows();
+        });
         searchInput.addEventListener('input', () => {
             uiState.searchQuery = searchInput.value;
             renderRuleRows();
         });
 
-        container.appendChild(el('div', { className: 'row-between', style: { marginBottom: '10px' } }, [pillsWrap, searchInput]));
+        container.appendChild(el('div', { className: 'row-between', style: { marginBottom: '10px' } }, [
+            pillsWrap,
+            el('div', { className: 'row' }, [actionFilterSelect, searchInput])
+        ]));
         container.appendChild(listContainer);
         renderRuleRows();
     }
@@ -5435,9 +5934,34 @@
             }, [svgIcon('plus', 13), 'Add Schedule Slot'])
         ]));
 
-        // 4. North Star Goal & Anti-Tamper Armor
+        // 4. North Star Goal, Shield Quotes & Anti-Tamper Armor
+        const newQuoteInput = el('input', {
+            type: 'text',
+            placeholder: 'Add a custom reminder quote shown on the Focus Shield...',
+            style: { flex: '1', minWidth: '180px' }
+        });
+        const addQuote = () => {
+            const q = cleanText(newQuoteInput.value);
+            if (!q) return;
+            const st = loadState(true);
+            if (st.settings.quotes.some((x) => x.toLowerCase() === q.toLowerCase())) {
+                showToast('Quote already exists', 'warn');
+                return;
+            }
+            if (st.settings.quotes.length >= 20) {
+                showToast('Maximum 20 custom quotes reached', 'warn');
+                return;
+            }
+            st.settings.quotes.unshift(q.slice(0, 180));
+            saveState(st);
+            newQuoteInput.value = '';
+            showToast('Shield quote added', 'success');
+            renderManagerBody();
+        };
+        newQuoteInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addQuote(); });
+
         container.appendChild(el('div', { className: 'card' }, [
-            el('h3', { className: 'card-title' }, [svgIcon('shield', 15), 'North Star Goal & Protection Armor']),
+            el('h3', { className: 'card-title' }, [svgIcon('shield', 15), 'North Star Goal, Shield Quotes & Protection Armor']),
             el('div', { className: 'row', style: { margin: '10px 0 12px' } }, [
                 el('span', { className: 'field-label', textContent: 'North Star Goal:' }),
                 el('input', {
@@ -5447,6 +5971,37 @@
                     style: { flex: '1' },
                     onChange: (e) => patchSetting({ northStarGoal: e.target.value.trim(), _allowDuringLock: true })
                 })
+            ]),
+            el('div', { style: { marginBottom: '12px' } }, [
+                el('div', { className: 'row', style: { marginBottom: '8px' } }, [
+                    newQuoteInput,
+                    el('button', { className: 'btn btn-sm btn-soft', onClick: addQuote }, [svgIcon('plus', 13), 'Add Quote']),
+                    el('button', {
+                        className: 'btn btn-sm',
+                        title: 'Restore default English quotes',
+                        textContent: 'Reset Quotes',
+                        onClick: () => {
+                            patchSetting({ quotes: createDefaultState().settings.quotes, _allowDuringLock: true }, true);
+                            showToast('Restored default shield quotes', 'info');
+                        }
+                    })
+                ]),
+                ...s.quotes.map((qText, idx) => el('div', { className: 'quote-row' }, [
+                    el('span', { textContent: qText }),
+                    s.quotes.length > 1
+                        ? el('button', {
+                            className: 'btn-icon',
+                            title: 'Remove quote',
+                            onClick: () => {
+                                const st = loadState(true);
+                                st.settings.quotes = st.settings.quotes.filter((_, i) => i !== idx);
+                                if (!st.settings.quotes.length) st.settings.quotes = createDefaultState().settings.quotes;
+                                saveState(st);
+                                renderManagerBody();
+                            }
+                        }, [svgIcon('x', 13)])
+                        : null
+                ]))
             ]),
             el('div', { className: 'row-between', style: { marginBottom: '8px' } }, [
                 el('span', { className: 'muted-text', textContent: 'Tab Title Cloaking (hides unread counters like "(9) New Messages" while blocked)' }),
@@ -5777,19 +6332,23 @@
         } else {
             const types = ['domains', 'urls', 'keywords', 'css', 'whitelist'];
             let mergedCount = 0;
+            let skippedDups = 0;
             for (const t of types) {
-                const existingKeys = new Set(cur.rules[t].map((r) => t === 'css' ? `${r.val.toLowerCase()}||${r.selector}` : r.val.toLowerCase()));
                 for (const item of incoming.rules[t]) {
-                    const k = t === 'css' ? `${item.val.toLowerCase()}||${item.selector}` : item.val.toLowerCase();
-                    if (!existingKeys.has(k)) {
+                    const dup = findDuplicateRule(cur, t, item.val, { selector: item.selector || '' });
+                    if (!dup) {
                         cur.rules[t].push(item);
-                        existingKeys.add(k);
                         mergedCount++;
+                    } else {
+                        skippedDups++;
                     }
                 }
             }
             saveState(cur);
-            showToast(`Smart merge complete: added ${mergedCount} new rule${mergedCount === 1 ? "" : "s"}`, 'success');
+            showToast(
+                `Smart merge complete: added ${mergedCount} new rule${mergedCount === 1 ? '' : 's'}${skippedDups ? ` (${skippedDups} duplicates skipped)` : ''}`,
+                'success'
+            );
         }
         renderManagerBody();
         runGuard();
@@ -5882,6 +6441,11 @@
         if (managerHost) return true;
         if (isFocusLocked(st)) return true;
         if (st.pomodoro.phase !== 'idle' && st.pomodoro.pausedRemainMs === 0) return true;
+        if (isShieldActive && st.settings.snoozeCooldownMin > 0 && st.runtime.lastSnoozeAt > 0) {
+            if (st.runtime.lastSnoozeAt + st.settings.snoozeCooldownMin * 60 * 1000 > Date.now()) {
+                return true;
+            }
+        }
         if (lastEvalResult && (
             lastEvalResult.status === 'snoozed'
             || lastEvalResult.status === 'onesec_passed'
