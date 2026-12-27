@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.2.0 (2026-12-27)
+- **Unified EN/ZH Bilingual Interface (System Default)**:
+  - Added a complete English & Simplified Chinese (`I18N`) engine (`512` keys) with `uiLang: 'auto'` defaulting to the OS/browser preferred language (`navigator.languages` / `navigator.language`) and reactive `languagechange` updates.
+  - Added an in-panel **Language** switcher (`Auto` / `English` / `简体中文`) inside **System & Backup → Appearance & Experience**, live-refreshing the 5-Tab Control Center (preserving open state & active tab), Command Palette, Floating Status Dock, Focus Shield, One Sec Breathing Gate, 5-Level Friction Gates, Visual Element Picker, SVG analytics charts, curated pack/preset labels, default rotating quotes, and cross-tab sessions.
+  - Added localized userscript metadata (`@name:zh-CN`, `@name:zh`, `@description:zh-CN`, `@description:zh`) and `@grant GM_unregisterMenuCommand` for live Tampermonkey menu re-registration on language switches.
+  - Preserved all v1/v2/v4 storage keys, rule normalizers, ReDoS guard, domain/CSS rule patterns, JSON backup interoperability, and 100% pure-DOM CSP/TrustedTypes safety.
+
 ## v4.1.0 (2026-12-15)
 - **Airtight Canonical & Cross-Category Deduplication**:
   - Unified canonical normalizer (`normalizeRuleValue` + `getRuleDedupeKey`) eliminates duplicates across case, Unicode NFKC fullwidth variants, invisible zero-width chars, redundant whitespace, `http(s)://`, leading `www.`, trailing `/`, `?query`/`#hash` tails, and equivalent regex formats (`re:foo` vs `/foo/i`).
