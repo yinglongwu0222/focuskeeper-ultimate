@@ -12,7 +12,7 @@
 
 <br />
 
-[![Install Userscript](https://img.shields.io/badge/⚡_One--Click_Install-v4.1.0-3b82f6?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)
+[![Install Userscript](https://img.shields.io/badge/⚡_One--Click_Install-v4.2.0-3b82f6?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)
 &nbsp;
 [![License](https://img.shields.io/badge/License-Non--Commercial_Open_Source-f59e0b?style=for-the-badge)](#-license--non-commercial-terms)
 &nbsp;
@@ -139,14 +139,14 @@ Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https:/
 ### Option 1: One-Click Install *(Recommended — Automatic Updates)*
 Click the link below and confirm **Install** in your userscript manager:
 
-👉 **[⚡ Install focuskeeper-ultimate.user.js (v4.1.0)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)**
+👉 **[⚡ Install focuskeeper-ultimate.user.js (v4.2.0)](https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js)**
 
 ### Option 2: Manual Install
 1. Open [`focuskeeper-ultimate.user.js`](./focuskeeper-ultimate.user.js) and copy the full source.
 2. In Tampermonkey, click **Create a new script**, paste, and press `Cmd/Ctrl + S`.
 3. Press **`Alt + Shift + F`** on any website to open the Control Center.
 
-> **Upgrading from FocusKeeper v1 / v2 / v4.0?** Simply install v4.1.0 and disable any older version — all existing rules, hit counters, schedules, and statistics migrate automatically (with automatic duplicate merging) while keeping legacy storage intact as a read-only backup.
+> **Upgrading from an earlier FocusKeeper release?** Simply install v4.2.0 and disable any older version — all existing rules, hit counters, schedules, and statistics migrate automatically (with automatic duplicate merging) while keeping legacy storage intact as a read-only backup.
 
 ---
 
