@@ -3,7 +3,7 @@
 // @name:zh-CN   FocusKeeper Ultimate — 注意力防火墙与防分心拦截器
 // @name:zh      FocusKeeper Ultimate — 注意力防火墙与防分心拦截器
 // @namespace    https://github.com/yinglongwu0222/focuskeeper-ultimate
-// @version      4.2.0
+// @version      4.3.0
 // @description  Production-grade universal attention firewall & distraction blocker with EN/ZH bilingual UI (auto-follows system language): 0ms zero-flicker shield, DOM anti-tamper self-healing, HTML5 media & WebAudio silencer, 6-type compiled rule engine (root domain, exact host, URL glob, regex with ReDoS guard, keyword, surgical CSS element purifier, whitelist), 5 action modes (Full Shield, One Sec Breathing Gate, Daily Time Quota, Productivity Redirect, Dopamine-Detox Grayscale), visual element picker, Pomodoro timer + irrevocable Deep Focus Lock + Nuclear Whitelist-Only mode, 5-level friction gates, multi-slot schedules, cross-tab active-time tracking & sync, 14-day & 24h SVG analytics, 100% pure DOM zero-innerHTML CSP/TrustedTypes safety, and lossless v1/v2 migration.
 // @description:zh-CN  专业级全能注意力防火墙与防分心拦截器（支持中英双语界面并默认跟随系统语言）：0ms 无闪烁首帧拦截、DOM 防篡改自愈哨兵、HTML5 媒体与 WebAudio 静音、6 类预编译规则引擎（根域名、精确主机、URL 通配符、防 ReDoS 正则、关键词、外科手术式 CSS 元素净化、白名单）、5 种动作模式（全屏护盾、One Sec 呼吸门、每日配额、生产力重定向、多巴胺戒断灰度）、可视化元素拾取器、番茄钟 + 不可撤销深度专注锁 + 核弹纯白名单模式、5 级心理阻力门、多时段跨午夜日程、跨标签活跃计时与同步、14 天与 24 小时 SVG 图表分析、100% 纯 DOM 零 innerHTML 安全兼容 CSP/TrustedTypes，并支持 v1/v2 配置无损迁移。
 // @description:zh     专业级全能注意力防火墙与防分心拦截器（支持中英双语界面并默认跟随系统语言）：0ms 无闪烁首帧拦截、DOM 防篡改自愈哨兵、HTML5 媒体与 WebAudio 静音、6 类预编译规则引擎（根域名、精确主机、URL 通配符、防 ReDoS 正则、关键词、外科手术式 CSS 元素净化、白名单）、5 种动作模式（全屏护盾、One Sec 呼吸门、每日配额、生产力重定向、多巴胺戒断灰度）、可视化元素拾取器、番茄钟 + 不可撤销深度专注锁 + 核弹纯白名单模式、5 级心理阻力门、多时段跨午夜日程、跨标签活跃计时与同步、14 天与 24 小时 SVG 图表分析、100% 纯 DOM 零 innerHTML 安全兼容 CSP/TrustedTypes，并支持 v1/v2 配置无损迁移。
@@ -21,7 +21,10 @@
 // @grant        GM_registerMenuCommand
 // @grant        GM_unregisterMenuCommand
 // @grant        GM_addValueChangeListener
+// @grant        GM_xmlhttpRequest
+// @grant        GM_openInTab
 // @grant        unsafeWindow
+// @connect      raw.githubusercontent.com
 // ==/UserScript==
 
 (function () {
@@ -40,7 +43,9 @@
     /* =========================================================================
      * 1. Constants, Pristine Primitives & Zero-innerHTML DOM/SVG Engine
      * ========================================================================= */
-    const VERSION = '4.2.0';
+    const VERSION = '4.3.0';
+    const UPDATE_SCRIPT_URL = 'https://raw.githubusercontent.com/yinglongwu0222/focuskeeper-ultimate/main/focuskeeper-ultimate.user.js';
+    const UPDATE_HOMEPAGE_URL = 'https://github.com/yinglongwu0222/focuskeeper-ultimate';
     const STORAGE_KEY = 'focus_keeper_ultimate_v4';
     const LEASE_KEY = 'focus_keeper_ult4_lease';
     const LEGACY_V2_KEY = 'focus_keeper_pro_v2';
@@ -622,7 +627,15 @@
             'menu.quotaCurrentSite': '⏳ Set 15m Daily Quota for Current Site',
             'menu.elementPicker': '🎯 Visual Element Picker: Hide Distracting Module',
             'menu.quickLock25': '🔒 Quick Start 25m Deep Focus Lock',
-            'menu.quickPomo25': '🍅 Start 25m Pomodoro Focus Session'
+            'menu.quickPomo25': '🍅 Start 25m Pomodoro Focus Session',
+            'menu.checkUpdates': '🔄 Check for Updates',
+            'update.checking': 'Checking GitHub for updates...',
+            'update.upToDate': 'Already up to date (v{ver})',
+            'update.available': 'New version v{latest} available (current v{current})',
+            'update.actionNow': 'Update Now',
+            'update.actionGitHub': 'GitHub',
+            'update.failed': 'Update check failed (network error or timeout)',
+            'update.unsupported': 'Userscript manager does not support online update checks'
         },
         zh: {
             // Common & Time
@@ -1183,7 +1196,15 @@
             'menu.quotaCurrentSite': '⏳ 为当前站点设置每日 15 分钟配额',
             'menu.elementPicker': '🎯 可视化元素拾取器：隐藏分心模块',
             'menu.quickLock25': '🔒 快速开启 25 分钟深度专注锁',
-            'menu.quickPomo25': '🍅 开启 25 分钟番茄钟专注'
+            'menu.quickPomo25': '🍅 开启 25 分钟番茄钟专注',
+            'menu.checkUpdates': '🔄 检查更新',
+            'update.checking': '正在检查 GitHub 最新版本…',
+            'update.upToDate': '当前已是最新版本（v{ver}）',
+            'update.available': '发现新版本 v{latest}（当前 v{current}）',
+            'update.actionNow': '立即更新',
+            'update.actionGitHub': '打开 GitHub',
+            'update.failed': '检查更新失败（网络异常或超时）',
+            'update.unsupported': '当前脚本管理器不支持在线检查更新'
         }
     };
 
@@ -7704,13 +7725,111 @@
                 }],
                 [t('menu.elementPicker'), () => startElementPicker()],
                 [t('menu.quickLock25'), () => startFocusLock(25, false)],
-                [t('menu.quickPomo25'), () => startPomodoro('focus', 25)]
+                [t('menu.quickPomo25'), () => startPomodoro('focus', 25)],
+                [t('menu.checkUpdates'), () => checkForScriptUpdates()]
             ];
             for (const [label, fn] of items) {
                 const id = GM_registerMenuCommand(label, fn);
                 registeredMenuIds.push(id !== undefined ? id : label);
             }
         } catch (_) {}
+    }
+
+    let updateCheckInFlight = false;
+
+    function compareSemverStrings(a, b) {
+        const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+        const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+        const len = Math.max(pa.length, pb.length, 3);
+        for (let i = 0; i < len; i++) {
+            const va = pa[i] || 0;
+            const vb = pb[i] || 0;
+            if (va !== vb) return va > vb ? 1 : -1;
+        }
+        return 0;
+    }
+
+    function parseRemoteUserscriptVersion(sourceText) {
+        if (typeof sourceText !== 'string' || !sourceText) return null;
+        const match = sourceText.slice(0, 4096).match(/^\s*\/\/\s*@version\s+v?(\d+(?:\.\d+){1,3})\b/mi);
+        return match ? match[1] : null;
+    }
+
+    function openUpdateUrl(url) {
+        try {
+            if (typeof GM_openInTab === 'function') {
+                GM_openInTab(url, { active: true, insert: true, setParent: true });
+                return;
+            }
+        } catch (_) {}
+        try { window.open(url, '_blank', 'noopener,noreferrer'); } catch (_) {}
+    }
+
+    function checkForScriptUpdates() {
+        if (updateCheckInFlight) {
+            showToast(t('update.checking'), 'info', { duration: 1800 });
+            return;
+        }
+        if (typeof GM_xmlhttpRequest !== 'function') {
+            showToast(t('update.unsupported'), 'warn', {
+                duration: 6000,
+                actionLabel: t('update.actionGitHub'),
+                onAction: () => openUpdateUrl(UPDATE_HOMEPAGE_URL)
+            });
+            return;
+        }
+        updateCheckInFlight = true;
+        showToast(t('update.checking'), 'info', { duration: 2200 });
+        try {
+            GM_xmlhttpRequest({
+                method: 'GET',
+                url: `${UPDATE_SCRIPT_URL}?t=${Date.now()}`,
+                timeout: 10000,
+                headers: { 'Cache-Control': 'no-cache' },
+                onload(resp) {
+                    updateCheckInFlight = false;
+                    const remoteVer = (resp && resp.status >= 200 && resp.status < 300)
+                        ? parseRemoteUserscriptVersion(resp.responseText)
+                        : null;
+                    if (!remoteVer) {
+                        showToast(t('update.failed'), 'warn', {
+                            duration: 5000,
+                            actionLabel: t('update.actionGitHub'),
+                            onAction: () => openUpdateUrl(UPDATE_HOMEPAGE_URL)
+                        });
+                        return;
+                    }
+                    if (compareSemverStrings(remoteVer, VERSION) > 0) {
+                        showToast(t('update.available', { latest: remoteVer, current: VERSION }), 'success', {
+                            duration: 9000,
+                            actionLabel: t('update.actionNow'),
+                            onAction: () => openUpdateUrl(UPDATE_SCRIPT_URL)
+                        });
+                    } else {
+                        showToast(t('update.upToDate', { ver: VERSION }), 'success', { duration: 2800 });
+                    }
+                },
+                onerror() {
+                    updateCheckInFlight = false;
+                    showToast(t('update.failed'), 'warn', {
+                        duration: 5000,
+                        actionLabel: t('update.actionGitHub'),
+                        onAction: () => openUpdateUrl(UPDATE_HOMEPAGE_URL)
+                    });
+                },
+                ontimeout() {
+                    updateCheckInFlight = false;
+                    showToast(t('update.failed'), 'warn', {
+                        duration: 5000,
+                        actionLabel: t('update.actionGitHub'),
+                        onAction: () => openUpdateUrl(UPDATE_HOMEPAGE_URL)
+                    });
+                }
+            });
+        } catch (_) {
+            updateCheckInFlight = false;
+            showToast(t('update.failed'), 'warn', { duration: 4000 });
+        }
     }
 
     function refreshAllForLocale() {

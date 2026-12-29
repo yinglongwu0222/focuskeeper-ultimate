@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.3.0 (2026-12-29)
+- **On-Demand GitHub Update Check**:
+  - Added a bilingual userscript menu command (`🔄 Check for Updates` / `🔄 检查更新`) that checks `raw.githubusercontent.com` strictly on user request (zero background polling) and displays a native Shadow DOM toast with a one-click **Update Now** action button when a newer version is available.
+
 ## v4.2.0 (2026-12-27)
 - **Unified EN/ZH Bilingual Interface (System Default)**:
   - Added a complete English & Simplified Chinese (`I18N`) engine (`512` keys) with `uiLang: 'auto'` defaulting to the OS/browser preferred language (`navigator.languages` / `navigator.language`) and reactive `languagechange` updates.
